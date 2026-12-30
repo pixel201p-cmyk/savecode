@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import type { Snippet } from '@/types';
 import { fileTypeOf, openInNewTab, downloadZipAll, downloadSingleFileRaw, downloadSingleFileZip } from '@/services/export';
-import { buildPreviewDocument, getPreviewSource } from '@/services/preview';
+import { buildPreviewDocument, getPreviewSource, type PreviewSource } from '@/services/preview';
 import { Dropdown, MenuDivider, MenuItem, MenuLabel } from '@/components/ui/Dropdown';
 import type { Category } from '@/types';
 
@@ -74,7 +74,8 @@ export function SnippetCard({
     : s.status === 'editing' ? { label: 'Draft', cls: 'bg-warning-500/15 text-warning-400 border-warning-500/30' }
     : null;
 
-  const previewDoc = hovered ? buildPreviewDocument(getPreviewSource(s)) : null;
+  const previewSource = getPreviewSource(s);
+  const previewDoc = hovered ? buildPreviewDocument(previewSource) : null;
 
   return (
     <div
@@ -82,28 +83,17 @@ export function SnippetCard({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* Static image/placeholder by default; live code mounts only while hovered. */}
       <div className="absolute inset-0 overflow-hidden bg-black" onClick={onEdit}>
-        {s.previewMode === 'image' && s.previewImageUrl && !previewDoc ? (
-          <img
-            src={s.previewImageUrl}
-            alt={s.title}
-            className="w-full h-full object-cover grayscale contrast-125 opacity-90 transition-transform duration-700 ease-in-out group-hover:scale-110"
-            loading="lazy"
-          />
-        ) : previewDoc ? (
+        {previewDoc ? (
           <iframe
             key={s.id}
             title={`preview-${s.id}`}
             sandbox="allow-scripts"
             srcDoc={previewDoc}
-            className="absolute inset-0 w-full h-full border-0 pointer-events-none"
+            className="absolute inset-0 h-full w-full border-0 pointer-events-none"
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-b from-ink-700 via-ink-900 to-black transition-transform duration-700 ease-in-out group-hover:scale-110">
-            <span className="text-5xl drop-shadow-lg">{category?.icon ?? '📦'}</span>
-            <span className="text-xs text-slate-400 font-medium tracking-wide">{category?.name ?? 'Uncategorized'}</span>
-          </div>
+          <StaticCodePreview source={previewSource} />
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent via-45% to-black/95" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
@@ -162,6 +152,31 @@ export function SnippetCard({
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function StaticCodePreview({ source }: { source: PreviewSource }) {
+  const sections = [
+    { label: 'HTML', value: source.html.trim() },
+    { label: 'CSS', value: source.css.trim() },
+    { label: 'JS', value: source.js.trim() },
+  ];
+
+  return (
+    <div className="h-full w-full overflow-hidden bg-[#080b10] px-4 pb-24 pt-20">
+      <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2">
+        <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-400">Source preview</span>
+        <span className="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[9px] text-slate-500">STATIC</span>
+      </div>
+      <pre className="h-full overflow-hidden whitespace-pre-wrap break-words font-mono text-[10px] leading-[1.55] text-slate-300/90">
+        {sections.map((section) => (
+          <span key={section.label}>
+            <span className="text-brand-300">{'/* '}{section.label}{' */'}\n</span>
+            <span className={section.value ? 'text-slate-300/90' : 'text-slate-600'}>{section.value || '// empty'}\n\n</span>
+          </span>
+        ))}
+      </pre>
     </div>
   );
 }

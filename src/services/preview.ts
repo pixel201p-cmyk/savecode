@@ -34,8 +34,9 @@ export function buildPreviewDocument(src: PreviewSource): string {
 <meta charset="UTF-8">
 ${tailwindHead(src)}
 <style>
-  html, body { margin: 0; overflow: hidden; }
-  body { width: 400px; height: 300px; }
+  html, body { width: 100%; height: 100%; min-height: 100%; margin: 0; overflow: hidden; }
+  body { box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+  body > * { max-width: 100%; }
   ${src.css}
 </style>
 </head>
