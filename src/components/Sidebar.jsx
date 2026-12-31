@@ -18,8 +18,8 @@ function NavButton({ icon, label, count, active, onClick }) {
       onClick={onClick}
       className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-sm transition ${
         active
-          ? 'bg-brand-600/15 text-brand-300 font-medium'
-          : 'text-slate-400 hover:text-slate-200 hover:bg-ink-700/60 light-theme:hover:bg-slate-100'
+          ? 'bg-brand-600/15 text-brand-300 light-theme:bg-brand-500/10 light-theme:text-brand-700 font-medium'
+          : 'text-slate-400 light-theme:text-slate-700 hover:text-slate-200 hover:bg-ink-700/60 light-theme:hover:bg-slate-100 light-theme:hover:text-slate-900'
       }`}
     >
       {icon}
@@ -28,8 +28,8 @@ function NavButton({ icon, label, count, active, onClick }) {
         <span
           className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
             active
-              ? 'bg-brand-500/25 text-brand-200'
-              : 'bg-ink-700 text-slate-400 light-theme:bg-slate-200'
+              ? 'bg-brand-500/25 text-brand-200 light-theme:bg-brand-100 light-theme:text-brand-800'
+              : 'bg-ink-700 text-slate-400 light-theme:bg-slate-200 light-theme:text-slate-700'
           }`}
         >
           {count}
@@ -47,13 +47,13 @@ function CategoryButton({ active, icon, label, count, onClick }) {
       className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[13px] transition pr-12 ${
         active
           ? 'bg-ink-700 light-theme:bg-slate-100 text-slate-100 light-theme:text-slate-900 font-medium'
-          : 'text-slate-400 hover:text-slate-200 hover:bg-ink-700/60 light-theme:hover:bg-slate-100'
+          : 'text-slate-400 light-theme:text-slate-700 hover:text-slate-200 hover:bg-ink-700/60 light-theme:hover:bg-slate-100 light-theme:hover:text-slate-900'
       }`}
     >
       {icon}
       <span className="flex-1 text-left truncate">{label}</span>
       {count !== undefined && count > 0 && (
-        <span className="text-[10px] font-mono text-slate-500">{count}</span>
+        <span className="text-[10px] font-mono text-slate-500 light-theme:text-slate-600">{count}</span>
       )}
     </button>
   );
@@ -86,7 +86,7 @@ export default function Sidebar({
           <div className="text-sm font-bold tracking-tight text-slate-100 light-theme:text-slate-900 leading-tight">
             CodeVault
           </div>
-          <div className="text-[10px] text-slate-500 leading-tight">kho đoạn mã</div>
+          <div className="text-[10px] text-slate-500 light-theme:text-slate-600 leading-tight">kho đoạn mã</div>
         </div>
       </div>
 
@@ -107,13 +107,13 @@ export default function Sidebar({
       </nav>
 
       <div className="flex items-center justify-between px-4 pt-3 pb-1.5">
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 light-theme:text-slate-600">
           Danh mục
         </span>
         <button
           type="button"
           onClick={() => onManageCategory('new')}
-          className="text-slate-500 hover:text-brand-400 transition"
+          className="text-slate-500 light-theme:text-slate-600 hover:text-brand-400 transition"
           title="Tạo danh mục mới"
         >
           <Plus className="w-3.5 h-3.5" />
@@ -150,7 +150,7 @@ export default function Sidebar({
                     e.stopPropagation();
                     onManageCategory(cat);
                   }}
-                  className="p-0.5 text-slate-400 hover:text-brand-400"
+                  className="p-0.5 text-slate-400 light-theme:text-slate-600 hover:text-brand-400"
                   title="Đổi tên"
                 >
                   <Pencil className="w-3 h-3" />
@@ -161,7 +161,7 @@ export default function Sidebar({
                     e.stopPropagation();
                     onDeleteCategory(cat);
                   }}
-                  className="p-0.5 text-slate-400 hover:text-danger-400"
+                  className="p-0.5 text-slate-400 light-theme:text-slate-600 hover:text-danger-400"
                   title="Xóa (đoạn mã sẽ chuyển về Chưa phân loại)"
                 >
                   <X className="w-3 h-3" />
